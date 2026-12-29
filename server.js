@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import health from './api/health.js';
+import auth from './api/auth.js';
 
 // The local server exposes only known public files and the health endpoint.
 const files = new Map([
@@ -8,12 +9,18 @@ const files = new Map([
   ['/index.html', ['index.html', 'text/html; charset=utf-8']],
   ['/styles.css', ['styles.css', 'text/css; charset=utf-8']],
   ['/main.js', ['main.js', 'application/javascript; charset=utf-8']],
-  ['/fitx.svg', ['fitx.svg', 'image/svg+xml']]
+  ['/fitx.svg', ['fitx.svg', 'image/svg+xml']],
+  ['/login.html', ['login.html', 'text/html; charset=utf-8']],
+  ['/register.html', ['register.html', 'text/html; charset=utf-8']],
+  ['/dashboard.html', ['dashboard.html', 'text/html; charset=utf-8']],
+  ['/auth.css', ['auth.css', 'text/css; charset=utf-8']],
+  ['/auth.js', ['auth.js', 'application/javascript; charset=utf-8']]
 ]);
 const port = Number(process.env.PORT || 3000);
 const server = createServer(async (req, res) => {
   const pathname = new URL(req.url, 'http://localhost').pathname;
   if (pathname === '/api/health') return health(req, res);
+  if (pathname === '/api/auth') return auth(req, res);
   const file = files.get(pathname);
   if (!file || !['GET', 'HEAD'].includes(req.method)) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
