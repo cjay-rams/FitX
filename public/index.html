@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101512">
+  <meta name="description" content="FitX — connected gym attendance and fitness management.">
+  <link rel="icon" href="/fitx.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/main.js" defer></script>
+  <title>FitX | Gym management, connected</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header" id="top">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="FitX home"><img src="/fitx.svg" alt="" width="34" height="34">Fit<span>X</span><span class="brand-dot">.</span></a>
+      <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false">Menu</button>
+      <nav id="main-nav" class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a><a href="#how-it-works">How it works</a><a class="nav-button" href="#preview">View demo <span>↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> FITX FITNESS GYM</div>
+        <h1>Your gym.<br>One connected<br><em>experience.</em></h1>
+        <p>Bring attendance, membership, and fitness activity together with one platform built for a smarter gym experience.</p>
+        <div class="hero-actions"><a class="button primary" href="#features">Explore features <span>↗</span></a><a class="button secondary" href="#preview">See dashboard ↓</a></div>
+        <div class="platforms"><span>Web platform</span><i></i><span>Android app</span><i></i><span>IoT fingerprint</span></div>
+      </div>
+      <div class="hero-visual" id="preview">
+        <div class="preview" aria-label="Illustrative gym dashboard with sample data">
+          <div class="windowbar"><span class="dots"><i></i><i></i><i></i></span><span>FitX / Overview</span><span class="demo-tag">Sample data</span></div>
+          <div class="dashboard">
+            <aside class="dash-side"><div class="mini-brand">F<span>X</span></div>
+              <div class="dash-link selected"><span>▦</span>Overview</div><div class="dash-link"><span>♙</span>Members</div><div class="dash-link"><span>⌁</span>Attendance</div><div class="dash-link"><span>↗</span>Activity</div>
+            </aside>
+            <div class="dash-content">
+              <div class="dash-heading"><div><small>FITX FITNESS GYM</small><h3>Gym overview</h3></div><span class="sample-status"><i></i> Demo</span></div>
+              <div class="metrics"><div><small>Members</small><strong>128</strong><span>Registered</span></div><div><small>Check-ins today</small><strong>36</strong><span>Sample visits</span></div></div>
+              <div class="chart"><div class="chart-title"><strong>Weekly attendance</strong><small>Visits</small></div><div class="bars" aria-hidden="true">
+                <div class="bar-col"><div class="bar-track"><div class="bar" style="height:45%"></div></div><small>M</small></div>
+                <div class="bar-col"><div class="bar-track"><div class="bar" style="height:70%"></div></div><small>T</small></div>
+                <div class="bar-col"><div class="bar-track"><div class="bar" style="height:53%"></div></div><small>W</small></div>
+                <div class="bar-col"><div class="bar-track"><div class="bar highlight" style="height:94%"></div></div><small>T</small></div>
+                <div class="bar-col"><div class="bar-track"><div class="bar" style="height:76%"></div></div><small>F</small></div>
+                <div class="bar-col"><div class="bar-track"><div class="bar" style="height:62%"></div></div><small>S</small></div>
+                <div class="bar-col"><div class="bar-track"><div class="bar" style="height:36%"></div></div><small>S</small></div>
+              </div></div>
+              <div class="event"><span class="event-icon">⌁</span><div><strong>Fingerprint check-in</strong><small>Sample attendance event</small></div><span class="check-status">IN</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="feature-section" id="features">
+      <div class="container"><div class="section-heading"><div><div class="eyebrow">BUILT FOR EVERY VISIT</div><h2>Everything your gym needs.</h2></div><p>One place to organize gym operations and support members.</p></div>
+        <div class="feature-grid">
+          <article class="feature"><div class="feature-icon" aria-hidden="true">⌁</div><h3>Biometric attendance</h3><p>Plan fingerprint check-in and check-out through a connected device.</p></article>
+          <article class="feature"><div class="feature-icon" aria-hidden="true">↗</div><h3>Fitness progress</h3><p>Review workout activity, milestones, and personal fitness goals in one place.</p></article>
+          <article class="feature"><div class="feature-icon" aria-hidden="true">▦</div><h3>Member management</h3><p>Organize membership records, attendance history, and gym operations from one dashboard.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="container workflow" id="how-it-works">
+      <div><div class="eyebrow">HOW IT WORKS</div><h2>From the gym door<br>to your dashboard.</h2><p>FitX is designed around one shared backend for its website, mobile app, and fingerprint device.</p></div>
+      <ol class="steps"><li><span>01</span><div><h3>Scan at the gym</h3><p>A registered member uses the fingerprint device for check-in or check-out.</p></div></li><li><span>02</span><div><h3>Record attendance</h3><p>The planned API validates and stores the event.</p></div></li><li><span>03</span><div><h3>Access your records</h3><p>Authorized staff and members can review records on web or mobile.</p></div></li></ol>
+    </section>
+    <section class="container"><div class="bottom-banner"><div><h2>Better connected, together.</h2><p>Starter project · dashboard uses sample data.</p></div><a class="button primary" href="#preview">View demo ↗</a></div></section>
+    <section class="container connection-section"><div class="connection-panel"><div><h2>System connection</h2><p id="connection-status" role="status" aria-live="polite">Database connection has not been tested.</p></div><button class="button secondary" id="check-connection" type="button">Test connection</button></div></section>
+  </main>
+  <footer class="container footer"><a class="brand" href="#top">Fit<span>X</span><span class="brand-dot">.</span></a><span>FitX Fitness Gym · Landing page prototype</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
